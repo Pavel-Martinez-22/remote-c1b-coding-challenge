@@ -5,6 +5,7 @@ import { fetchGamesList } from "../../services/GamesService";
 
 export interface IGame {
   date: string;
+  season: number;
   homeScore: number;
   awayScore: number;
   homeTeam: string;
@@ -20,7 +21,7 @@ export default ({ path }) => {
     fetchGamesList().then(setGames).catch(console.error);
   }, []);
 
-  const [season, setSeason] = useState("2024");
+  const [season, setSeason] = useState("2023");
   const [filteredSeason, setFilteredSeasons] = useState([]);
 
   const handleSeasonChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -30,10 +31,8 @@ export default ({ path }) => {
 
   useEffect(() => {
     const filtered = games.filter((game) => {
-      const gameYear = game.date.substring(0, 4);
-      return gameYear === season;
+      return game.season.toString() === season;
     });
-
     setFilteredSeasons(filtered);
   }, [games, season]);
 
@@ -43,8 +42,9 @@ export default ({ path }) => {
       <h2>Las Vegas Knights Schedule {season}</h2>
       <label htmlFor="season"> Select a Season:</label>
       <select id="season" onChange={handleSeasonChange}>
-        <option value="2024">2024</option>
         <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
       </select>
 
       <table>
