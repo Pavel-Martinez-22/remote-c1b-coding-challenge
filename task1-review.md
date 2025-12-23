@@ -11,3 +11,6 @@
 ##Are there any code smells or problematic implementations?
 -When inspecting the games.tsx I found Fragment to be imported and not used, this can be problematic because it reduces clarity in the code. It provides unnecessary clutter, and more importantly as a code reviewer I am wondering if something is missing or if code corrections or cleanup was not done correctly.
 -When inspecting the games.tsx I found using index as a key could become problematic because it cannot reliably track since it does not provide a unique identifier.
+
+##An update that fixes at least on of the identified issues.
+-Updates accessibility on image elements by adding an alt attribute.
