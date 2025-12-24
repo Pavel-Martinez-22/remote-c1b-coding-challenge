@@ -48,6 +48,9 @@ public class TeamsServiceImpl implements TeamsService {
 
             formattedTeam.put("teamID", team.getInt("id"));
             formattedTeam.put("name", team.getString("name"));
+            
+            String founded = team.isNull("founded") ? "Unknown" : String.valueOf(team.getInt("founded")); 
+            formattedTeam.put("founded", founded);
 
             JSONObject arena = team.getJSONObject("arena"); 
             String location = arena.isNull("location") ? "Unknown" : arena.getString("location"); 
