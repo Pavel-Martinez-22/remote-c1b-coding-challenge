@@ -48,7 +48,10 @@ public class TeamsServiceImpl implements TeamsService {
 
             formattedTeam.put("teamID", team.getInt("id"));
             formattedTeam.put("name", team.getString("name"));
-            formattedTeam.put("city", team.getJSONObject("arena").getString("location"));
+
+            JSONObject arena = team.getJSONObject("arena"); 
+            String location = arena.isNull("location") ? "Unknown" : arena.getString("location"); 
+            formattedTeam.put("city", location);
 
             formatted.put(formattedTeam);
         }
