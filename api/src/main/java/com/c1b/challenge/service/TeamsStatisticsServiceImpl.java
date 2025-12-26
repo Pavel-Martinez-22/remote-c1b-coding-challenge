@@ -21,11 +21,11 @@ public class TeamsStatisticsServiceImpl implements TeamsStatisticsService {
     private Environment env;
 
     @Override
-    public JSONArray getTeamsStatistics() throws Exception {
+    public JSONArray getTeamsStatistics(int season, int opponentTeamId) throws Exception {
 
       
-        ResponseEntity<String> responseVegasKnights =  makeVegasKnightsRequest();
-        ResponseEntity<String> responseOpponent = makeOpponentRequest();
+        ResponseEntity<String> responseVegasKnights =  makeVegasKnightsRequest(season);
+        ResponseEntity<String> responseOpponent = makeOpponentRequest(season, opponentTeamId);
 
         JSONObject responseJsonVegasKnights = new JSONObject(responseVegasKnights.getBody());
         int resultsVegasKnights = responseJsonVegasKnights.getInt("results");
@@ -40,19 +40,19 @@ public class TeamsStatisticsServiceImpl implements TeamsStatisticsService {
         throw new Exception(responseVegasKnights.getBody());
     }
 
-    private ResponseEntity<String> makeVegasKnightsRequest() {
+    private ResponseEntity<String> makeVegasKnightsRequest(int season) {
         HttpHeaders headers = new HttpHeaders();
         String apiKey = env.getProperty("api.key", "");
         headers.add("x-apisports-key", apiKey);
-        return rt.exchange(API_URL + "?league=57&season=2023&team=702", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        return rt.exchange(API_URL + "?league=57&season=" + season + "&team=702", HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
     
     
-    private ResponseEntity<String> makeOpponentRequest() {
+    private ResponseEntity<String> makeOpponentRequest(int season, int opponentTeamId) {
         HttpHeaders headers = new HttpHeaders();
         String apiKey = env.getProperty("api.key", "");
         headers.add("x-apisports-key", apiKey);
-        return rt.exchange(API_URL + "?league=57&season=2023&team=673", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        return rt.exchange(API_URL + "?league=57&season=" + season + "&team=" + opponentTeamId, HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
 
     
