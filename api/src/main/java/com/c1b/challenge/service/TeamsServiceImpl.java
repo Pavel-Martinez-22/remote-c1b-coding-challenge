@@ -48,19 +48,12 @@ public class TeamsServiceImpl implements TeamsService {
 
         for (int i = 0; i < toFormat.length(); i++) {
             JSONObject teamJSON = toFormat.getJSONObject(i);
-
             int teamId = teamJSON.getInt("id");
             String name = teamJSON.getString("name");
-
             String foundedYear = teamJSON.isNull("founded") ? "Unknown" : String.valueOf(teamJSON.getInt("founded"));
-
-     
-
             JSONObject arena = teamJSON.getJSONObject("arena"); 
-
-            
             String city = arena.isNull("location") ? "Unknown" : arena.getString("location");
-
+            
             TeamInfo formattedTeam = new TeamInfo(teamId, name, foundedYear, city);
             teams.add(formattedTeam);
         }
