@@ -16,25 +16,16 @@ export interface IGame {
 
 export default ({ path }) => {
   let [games, setGames] = useState<Array<IGame>>([]);
+  const [season, setSeason] = useState("2023");
 
   useEffect(() => {
-    fetchGamesList().then(setGames).catch(console.error);
-  }, []);
-
-  const [season, setSeason] = useState("2023");
-  const [filteredSeason, setFilteredSeasons] = useState([]);
+    fetchGamesList(season).then(setGames).catch(console.error);
+  }, [season]);
 
   const handleSeasonChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const newSeason = event.target.value;
     setSeason(newSeason);
   };
-
-  useEffect(() => {
-    const filtered = games.filter((game) => {
-      return game.season.toString() === season;
-    });
-    setFilteredSeasons(filtered);
-  }, [games, season]);
 
   return (
     <section className="Games">
@@ -57,7 +48,7 @@ export default ({ path }) => {
           </tr>
         </thead>
         <tbody>
-          {filteredSeason?.map((game: IGame, index) => (
+          {games?.map((game: IGame, index) => (
             <tr key={index}>
               <td>{new Date(game.date).toLocaleString()}</td>
               <td>
