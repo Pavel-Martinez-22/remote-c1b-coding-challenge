@@ -21,25 +21,17 @@ public class GamesServiceImpl implements GamesService {
     private Environment env;
 
     @Override
-    public JSONArray getGamesList() throws Exception {
-        int[] seasons = {2021, 2022, 2023}; 
-        JSONArray combined = new JSONArray();
+    public JSONArray getGamesList(int season) throws Exception {
+  
+        ResponseEntity<String> response = makeRequest(season);
+        JSONObject responseJson = new JSONObject(response.getBody());
+        int results = responseJson.getInt("results");
 
-        for (int season : seasons) {
-            ResponseEntity<String> response = makeRequest(season);
-            JSONObject responseJson = new JSONObject(response.getBody());
-            int results = responseJson.getInt("results");
-
-            if (!response.getStatusCode().is2xxSuccessful() || results == 0) { 
-                throw new Exception("Season " + season + " request failed: " + response.getBody()); 
-            }
-
-            JSONArray formatted = formatGames(responseJson.getJSONArray("response")); 
-            for (int i = 0; i < formatted.length(); i++) { 
-                combined.put(formatted.getJSONObject(i)); 
-            }
+        if (response.getStatusCode().is2xxSuccessful() && results != 0) {
+        return formatGames(responseJson.getJSONArray("response"));
         }
-        return combined;
+
+        throw new Exception(response.getBody());
     }
 
     private ResponseEntity<String> makeRequest(int season) {
