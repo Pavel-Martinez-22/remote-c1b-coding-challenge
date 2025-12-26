@@ -1,6 +1,6 @@
-const apiHost = 'http://localhost:3300';
+const apiHost = "http://localhost:3300";
 
-export const fetchGamesList = async () => {
-    const apiResp = await fetch(apiHost + '/games/list');
-    return await apiResp.json();
+export const fetchGamesList = async (season: string) => {
+  const apiResp = await fetch(`${apiHost}/games?season=${season}`);
+  return await apiResp.json();
 };
