@@ -1,8 +1,8 @@
 package com.c1b.challenge.controller;
+import com.c1b.challenge.struct.Game;
+import java.util.List;
 
-import org.json.JSONArray;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -22,9 +22,8 @@ public class HeadToHeadControllerImpl implements HeadToHeadController {
     private HeadToHeadService headToHeadService;
 
     @GetMapping("/headtohead")
-    public ResponseEntity<String> getList(@RequestParam int season, @RequestParam int opponentTeamId) throws Exception {
-        JSONArray list = headToHeadService.getHeadToHeadList(season, opponentTeamId);
-        return new ResponseEntity<>(list.toString(), HttpStatus.OK);
+    public ResponseEntity<List<Game>> getList(@RequestParam int season, @RequestParam int opponentTeamId) throws Exception {
+        return ResponseEntity.ok(headToHeadService.getHeadToHeadList(season, opponentTeamId));
     }
     
 }

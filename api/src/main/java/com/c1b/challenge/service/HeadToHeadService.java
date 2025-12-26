@@ -1,8 +1,9 @@
 package com.c1b.challenge.service;
+import com.c1b.challenge.struct.Game;
 
-import org.json.JSONArray;
+import java.util.List;
 
 public interface HeadToHeadService {
     
-    JSONArray getHeadToHeadList(int season, int opponentTeamId) throws Exception;
+    List<Game> getHeadToHeadList(int season, int opponentTeamId) throws Exception;
 }

@@ -1,8 +1,9 @@
 package com.c1b.challenge.controller;
 
+import java.util.List;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestParam;
+import com.c1b.challenge.struct.Game;
 
 public interface HeadToHeadController {
-    ResponseEntity<String> getList(@RequestParam int season, @RequestParam int opponentTeamId) throws Exception;
+    ResponseEntity<List<Game>> getList(int season, int opponentTeamId) throws Exception;
 }
