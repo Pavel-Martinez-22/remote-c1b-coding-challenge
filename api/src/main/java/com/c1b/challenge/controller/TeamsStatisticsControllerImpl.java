@@ -21,7 +21,7 @@ public class TeamsStatisticsControllerImpl implements TeamsStatisticsController 
    private TeamsStatisticsService teamsStatisticsService;
 
     @GetMapping("/statistics")
-    public ResponseEntity<String> getList() throws Exception {
+    public ResponseEntity<String> getStatistics() throws Exception {
         JSONArray list = teamsStatisticsService.getTeamsStatistics();
         return new ResponseEntity<>(list.toString(), HttpStatus.OK);
     }
