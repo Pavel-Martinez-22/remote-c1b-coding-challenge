@@ -53,7 +53,8 @@ public class HeadToHeadServiceImpl implements HeadToHeadService {
 
             JSONObject gameJSON = toFormat.getJSONObject(i);
 
-            
+            String date =  gameJSON.getString("date");
+
             Team homeTeam = new Team(
                 gameJSON.getJSONObject("teams").getJSONObject("home").getString("name"),
                 gameJSON.getJSONObject("teams").getJSONObject("home").getString("logo")
@@ -71,12 +72,7 @@ public class HeadToHeadServiceImpl implements HeadToHeadService {
                 gameJSON.getJSONObject("scores").getInt("away")
             );
 
-            Game game = new Game(
-                gameJSON.getString("date"),
-                homeTeam,
-                awayTeam,
-                score
-            );
+            Game game = new Game(date, homeTeam, awayTeam, score);
 
             games.add(game);
         }
