@@ -4,5 +4,5 @@ import org.json.JSONArray;
 
 public interface TeamsService {
     
-    JSONArray getTeamsList() throws Exception;
+    JSONArray getTeamsList(int season) throws Exception;
 }

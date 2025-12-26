@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.c1b.challenge.service.TeamsService;
@@ -20,9 +21,9 @@ public class TeamsControllerImpl implements TeamsController {
     @Autowired
     private TeamsService teamsService;
 
-    @GetMapping("/list")
-    public ResponseEntity<String> getList() throws Exception {
-        JSONArray list = teamsService.getTeamsList();
+    @GetMapping
+    public ResponseEntity<String> getList(@RequestParam int season) throws Exception {
+        JSONArray list = teamsService.getTeamsList(season);
         return new ResponseEntity<>(list.toString(), HttpStatus.OK);
     }
 }

@@ -21,8 +21,8 @@ public class TeamsServiceImpl implements TeamsService {
     private Environment env;
 
     @Override
-    public JSONArray getTeamsList() throws Exception {
-        ResponseEntity<String> response = makeRequest();
+    public JSONArray getTeamsList(int season) throws Exception {
+        ResponseEntity<String> response = makeRequest(season);
         JSONObject responseJson = new JSONObject(response.getBody());
         int results = responseJson.getInt("results");
         if (response.getStatusCode().is2xxSuccessful() && results != 0) {
@@ -32,11 +32,11 @@ public class TeamsServiceImpl implements TeamsService {
         throw new Exception(response.getBody());
     }
 
-    private ResponseEntity<String> makeRequest() {
+    private ResponseEntity<String> makeRequest(int season) {
         HttpHeaders headers = new HttpHeaders();
         String apiKey = env.getProperty("api.key", "");
         headers.add("x-apisports-key", apiKey);
-        return rt.exchange(API_URL + "?league=57&season=2023", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        return rt.exchange(API_URL + "?league=57&season=" + season, HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
 
     private JSONArray formatTeams(JSONArray toFormat) {
