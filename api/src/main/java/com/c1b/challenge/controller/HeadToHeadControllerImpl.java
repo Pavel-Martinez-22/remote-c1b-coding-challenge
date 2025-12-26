@@ -1,5 +1,6 @@
 package com.c1b.challenge.controller;
 import com.c1b.challenge.struct.Game;
+
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
