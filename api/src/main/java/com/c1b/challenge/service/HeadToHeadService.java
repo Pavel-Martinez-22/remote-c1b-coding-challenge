@@ -4,5 +4,5 @@ import org.json.JSONArray;
 
 public interface HeadToHeadService {
     
-    JSONArray getHeadToHeadList() throws Exception;
+    JSONArray getHeadToHeadList(int season, int opponentTeamId) throws Exception;
 }

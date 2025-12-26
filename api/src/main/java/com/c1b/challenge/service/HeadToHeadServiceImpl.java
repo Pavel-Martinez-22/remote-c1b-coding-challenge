@@ -21,8 +21,8 @@ public class HeadToHeadServiceImpl implements HeadToHeadService {
     private Environment env;
 
     @Override
-    public JSONArray getHeadToHeadList() throws Exception {
-        ResponseEntity<String> response = makeRequest();
+    public JSONArray getHeadToHeadList(int season, int opponentTeamId) throws Exception {
+        ResponseEntity<String> response = makeRequest(season, opponentTeamId);
         JSONObject responseJson = new JSONObject(response.getBody());
         int results = responseJson.getInt("results");
         if (response.getStatusCode().is2xxSuccessful() && results != 0) {
@@ -32,11 +32,11 @@ public class HeadToHeadServiceImpl implements HeadToHeadService {
         throw new Exception(response.getBody());
     }
 
-    private ResponseEntity<String> makeRequest() {
+    private ResponseEntity<String> makeRequest(int season, int opponentTeamId) {
         HttpHeaders headers = new HttpHeaders();
         String apiKey = env.getProperty("api.key", "");
         headers.add("x-apisports-key", apiKey);
-        return rt.exchange(API_URL + "?league=57&season=2023&h2h=702-697", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        return rt.exchange(API_URL + "?league=57&season=" + season + "&h2h=702-" + opponentTeamId, HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
 
     private JSONArray formatGames(JSONArray toFormat) {
