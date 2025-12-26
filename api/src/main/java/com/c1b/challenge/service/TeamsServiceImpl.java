@@ -1,4 +1,8 @@
 package com.c1b.challenge.service;
+import com.c1b.challenge.struct.TeamInfo;
+
+import java.util.List;
+import java.util.ArrayList;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,7 +25,7 @@ public class TeamsServiceImpl implements TeamsService {
     private Environment env;
 
     @Override
-    public JSONArray getTeamsList(int season) throws Exception {
+    public List<TeamInfo> getTeamsList(int season) throws Exception {
         ResponseEntity<String> response = makeRequest(season);
         JSONObject responseJson = new JSONObject(response.getBody());
         int results = responseJson.getInt("results");
@@ -39,26 +43,28 @@ public class TeamsServiceImpl implements TeamsService {
         return rt.exchange(API_URL + "?league=57&season=" + season, HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
 
-    private JSONArray formatTeams(JSONArray toFormat) {
-        JSONArray formatted = new JSONArray();
+    private List<TeamInfo> formatTeams(JSONArray toFormat) {
+        List<TeamInfo> teams = new ArrayList<>();
 
         for (int i = 0; i < toFormat.length(); i++) {
-            JSONObject team = toFormat.getJSONObject(i);
-            JSONObject formattedTeam = new JSONObject();
+            JSONObject teamJSON = toFormat.getJSONObject(i);
 
-            formattedTeam.put("teamID", team.getInt("id"));
-            formattedTeam.put("name", team.getString("name"));
+            int teamId = teamJSON.getInt("id");
+            String name = teamJSON.getString("name");
+
+            String foundedYear = teamJSON.isNull("founded") ? "Unknown" : String.valueOf(teamJSON.getInt("founded"));
+
+     
+
+            JSONObject arena = teamJSON.getJSONObject("arena"); 
+
             
-            String founded = team.isNull("founded") ? "Unknown" : String.valueOf(team.getInt("founded")); 
-            formattedTeam.put("founded", founded);
+            String city = arena.isNull("location") ? "Unknown" : arena.getString("location");
 
-            JSONObject arena = team.getJSONObject("arena"); 
-            String location = arena.isNull("location") ? "Unknown" : arena.getString("location"); 
-            formattedTeam.put("city", location);
-
-            formatted.put(formattedTeam);
+            TeamInfo formattedTeam = new TeamInfo(teamId, name, foundedYear, city);
+            teams.add(formattedTeam);
         }
 
-        return formatted;
+        return teams;
     }
 }

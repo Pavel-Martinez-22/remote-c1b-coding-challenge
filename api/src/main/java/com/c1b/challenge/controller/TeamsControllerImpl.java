@@ -1,8 +1,9 @@
 package com.c1b.challenge.controller;
+import com.c1b.challenge.struct.TeamInfo;
 
-import org.json.JSONArray;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -22,8 +23,7 @@ public class TeamsControllerImpl implements TeamsController {
     private TeamsService teamsService;
 
     @GetMapping
-    public ResponseEntity<String> getList(@RequestParam int season) throws Exception {
-        JSONArray list = teamsService.getTeamsList(season);
-        return new ResponseEntity<>(list.toString(), HttpStatus.OK);
+    public ResponseEntity<List<TeamInfo>> getList(@RequestParam int season) throws Exception {
+        return ResponseEntity.ok(teamsService.getTeamsList(season));
     }
 }
