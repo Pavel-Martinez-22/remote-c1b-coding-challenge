@@ -5,5 +5,5 @@ import java.util.List;
 
 public interface HeadToHeadService {
     
-    List<Game> getHeadToHeadList(int season, int opponentTeamId) throws Exception;
+    List<Game> getHeadToHeadList(int season, int opponent) throws Exception;
 }

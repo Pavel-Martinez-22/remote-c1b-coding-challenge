@@ -5,5 +5,5 @@ import org.springframework.http.ResponseEntity;
 import com.c1b.challenge.struct.Game;
 
 public interface HeadToHeadController {
-    ResponseEntity<List<Game>> getList(int season, int opponentTeamId) throws Exception;
+    ResponseEntity<List<Game>> getList(int season, int opponent) throws Exception;
 }

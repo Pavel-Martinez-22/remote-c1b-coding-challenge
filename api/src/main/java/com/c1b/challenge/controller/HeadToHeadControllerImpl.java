@@ -22,8 +22,8 @@ public class HeadToHeadControllerImpl implements HeadToHeadController {
     private HeadToHeadService headToHeadService;
 
     @GetMapping("/headtohead")
-    public ResponseEntity<List<Game>> getList(@RequestParam int season, @RequestParam int opponentTeamId) throws Exception {
-        return ResponseEntity.ok(headToHeadService.getHeadToHeadList(season, opponentTeamId));
+    public ResponseEntity<List<Game>> getList(@RequestParam int season, @RequestParam int opponent) throws Exception {
+        return ResponseEntity.ok(headToHeadService.getHeadToHeadList(season, opponent));
     }
     
 }

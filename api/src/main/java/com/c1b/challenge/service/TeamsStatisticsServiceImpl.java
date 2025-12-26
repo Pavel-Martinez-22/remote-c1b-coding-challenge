@@ -21,11 +21,11 @@ public class TeamsStatisticsServiceImpl implements TeamsStatisticsService {
     private Environment env;
 
     @Override
-    public JSONArray getTeamsStatistics(int season, int opponentTeamId) throws Exception {
+    public JSONArray getTeamsStatistics(int season, int opponent) throws Exception {
 
       
         ResponseEntity<String> responseVegasKnights =  makeVegasKnightsRequest(season);
-        ResponseEntity<String> responseOpponent = makeOpponentRequest(season, opponentTeamId);
+        ResponseEntity<String> responseOpponent = makeOpponentRequest(season, opponent);
 
         JSONObject responseJsonVegasKnights = new JSONObject(responseVegasKnights.getBody());
         int resultsVegasKnights = responseJsonVegasKnights.getInt("results");
@@ -48,11 +48,11 @@ public class TeamsStatisticsServiceImpl implements TeamsStatisticsService {
     }
     
     
-    private ResponseEntity<String> makeOpponentRequest(int season, int opponentTeamId) {
+    private ResponseEntity<String> makeOpponentRequest(int season, int opponent) {
         HttpHeaders headers = new HttpHeaders();
         String apiKey = env.getProperty("api.key", "");
         headers.add("x-apisports-key", apiKey);
-        return rt.exchange(API_URL + "?league=57&season=" + season + "&team=" + opponentTeamId, HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        return rt.exchange(API_URL + "?league=57&season=" + season + "&team=" + opponent, HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
 
     
