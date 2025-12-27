@@ -1,6 +1,12 @@
 package com.c1b.challenge.service;
+import com.c1b.challenge.struct.Country;
+import com.c1b.challenge.struct.Team;
+import com.c1b.challenge.struct.Statistics;
+import com.c1b.challenge.struct.TeamStatistics;
 
-import org.json.JSONArray;
+import java.util.List;
+import java.util.ArrayList;
+
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
@@ -21,7 +27,7 @@ public class TeamsStatisticsServiceImpl implements TeamsStatisticsService {
     private Environment env;
 
     @Override
-    public JSONArray getTeamsStatistics(int season, int opponent) throws Exception {
+    public List<TeamStatistics> getTeamsStatisticsList(int season, int opponent) throws Exception {
 
       
         ResponseEntity<String> responseVegasKnights =  makeVegasKnightsRequest(season);
@@ -57,36 +63,53 @@ public class TeamsStatisticsServiceImpl implements TeamsStatisticsService {
 
     
 
-    private JSONArray formatStatistics(JSONObject toFormatVegasKnights, JSONObject toFormatOpponent) {
-        JSONArray formatted = new JSONArray();
-        JSONObject VegasKnights = toFormatVegasKnights;
-        JSONObject Opponent = toFormatOpponent;
-        JSONObject formattedTeams = new JSONObject();
+    private List<TeamStatistics> formatStatistics(JSONObject toFormatVegas, JSONObject toFormatOpponent) {
 
-        //VegasKnights details
-        formattedTeams.put("VegasKnights", VegasKnights.getJSONObject("team").getString("name"));
-        formattedTeams.put("VegasKnightsLogo", VegasKnights.getJSONObject("team").getString("logo"));
-        formattedTeams.put("VegasKnightsCountry",VegasKnights.getJSONObject("country").getString("name"));
-        formattedTeams.put("VegasKnightsCountryFlag",VegasKnights.getJSONObject("country").getString("flag"));
-        formattedTeams.put("VegasKnightsTotalGames",VegasKnights.getJSONObject("games").getJSONObject("played").getInt("all"));
-        formattedTeams.put("VegasKnightsWinPercentage",VegasKnights.getJSONObject("games").getJSONObject("wins").getJSONObject("all").getString("percentage"));
-        formattedTeams.put("VegasKnightsLossPercentage",VegasKnights.getJSONObject("games").getJSONObject("loses").getJSONObject("all").getString("percentage"));
-        formattedTeams.put("homeTotalTeamGoals", VegasKnights.getJSONObject("goals").getJSONObject("for").getJSONObject("total").getInt("all"));
-        
-        //Opponent details
-        formattedTeams.put("Opponent", Opponent.getJSONObject("team").getString("name"));
-        formattedTeams.put("OpponentLogo", Opponent.getJSONObject("team").getString("logo"));
-        formattedTeams.put("OpponentCountry", Opponent.getJSONObject("country").getString("name"));
-        formattedTeams.put("OpponentCountryFlag", Opponent.getJSONObject("country").getString("flag"));
-        formattedTeams.put("OpponentTotalGames", Opponent.getJSONObject("games").getJSONObject("played").getInt("all"));
-        formattedTeams.put("OpponentWinPercentage", Opponent.getJSONObject("games").getJSONObject("wins").getJSONObject("all").getString("percentage"));
-        formattedTeams.put("OpponentLossPercentage", Opponent.getJSONObject("games").getJSONObject("loses").getJSONObject("all").getString("percentage"));
-        formattedTeams.put("awayTotalTeamGoals", Opponent.getJSONObject("goals").getJSONObject("for").getJSONObject("total").getInt("all"));
+        List<TeamStatistics> teams = new ArrayList<>();
 
+        //Build Vegas Golden Knights TeamStatistics
+        Team vegasTeam = new Team(
+            toFormatVegas.getJSONObject("team").getString("name"),
+            toFormatVegas.getJSONObject("team").getString("logo")
+        );
 
-        formatted.put(formattedTeams);
+        Country vegasCountry = new Country(
+            toFormatVegas.getJSONObject("country").getString("name"),
+            toFormatVegas.getJSONObject("country").getString("flag")
+        );
 
-        return formatted;
+        Statistics vegasStatistics = new Statistics(
+            toFormatVegas.getJSONObject("games").getJSONObject("played").getInt("all"),
+            toFormatVegas.getJSONObject("games").getJSONObject("wins").getJSONObject("all").getString("percentage"),
+            toFormatVegas.getJSONObject("games").getJSONObject("loses").getJSONObject("all").getString("percentage"),
+            toFormatVegas.getJSONObject("goals").getJSONObject("for").getJSONObject("total").getInt("all")
+        );
+
+        TeamStatistics vegasTeamStatistics = new TeamStatistics(vegasTeam, vegasCountry, vegasStatistics);
+        teams.add(vegasTeamStatistics);
+
+        //Build Opponent TeamStatistics
+        Team opponentTeam = new Team(
+            toFormatOpponent.getJSONObject("team").getString("name"),
+            toFormatOpponent.getJSONObject("team").getString("logo")
+        );
+
+        Country opponentCountry = new Country(
+            toFormatOpponent.getJSONObject("country").getString("name"),
+            toFormatOpponent.getJSONObject("country").getString("flag")
+        );
+
+        Statistics opponentStatistics = new Statistics(
+            toFormatOpponent.getJSONObject("games").getJSONObject("played").getInt("all"),
+            toFormatOpponent.getJSONObject("games").getJSONObject("wins").getJSONObject("all").getString("percentage"),
+            toFormatOpponent.getJSONObject("games").getJSONObject("loses").getJSONObject("all").getString("percentage"),
+            toFormatOpponent.getJSONObject("goals").getJSONObject("for").getJSONObject("total").getInt("all")
+        );
+
+        TeamStatistics opponentTeamStatistics = new TeamStatistics(opponentTeam, opponentCountry, opponentStatistics);
+        teams.add(opponentTeamStatistics);
+
+        return teams;
     }
 }
 

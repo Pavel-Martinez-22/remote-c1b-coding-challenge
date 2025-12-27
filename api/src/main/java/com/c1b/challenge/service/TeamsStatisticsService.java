@@ -1,8 +1,9 @@
 package com.c1b.challenge.service;
+import com.c1b.challenge.struct.TeamStatistics;
 
-import org.json.JSONArray;
+import java.util.List;
 
 public interface TeamsStatisticsService {
     
-    JSONArray getTeamsStatistics(int season, int opponent) throws Exception;
+    List<TeamStatistics> getTeamsStatisticsList(int season, int opponent) throws Exception;
 }

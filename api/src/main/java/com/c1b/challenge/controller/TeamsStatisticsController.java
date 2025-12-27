@@ -1,8 +1,9 @@
 package com.c1b.challenge.controller;
+import com.c1b.challenge.struct.TeamStatistics;
 
+import java.util.List;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestParam;
 
 public interface TeamsStatisticsController {
-    ResponseEntity<String> getStatisticsList(@RequestParam int season, @RequestParam int opponent) throws Exception;
+    ResponseEntity<List<TeamStatistics>>getStatisticsList(int season, int opponent) throws Exception;
 }
