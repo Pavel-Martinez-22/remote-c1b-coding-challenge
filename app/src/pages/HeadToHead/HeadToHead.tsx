@@ -1,26 +1,34 @@
 import "./HeadToHead.scss";
 import React, { Fragment, useEffect, useState } from "react";
 import Nav from "../../Components/Nav/Nav";
-import { fetchGamesList } from "../../services/GamesService";
+import { fetchGamesList } from "../../services/HeadToHeadService";
+import { I } from "react-router/dist/development/instrumentation-iAqbU5Q4";
+
+export interface ITeam {
+  name: string;
+  logo: string;
+}
+
+export interface IScore {
+  home: number;
+  away: number;
+}
 
 export interface IGame {
   date: string;
-  season: number;
-  homeScore: number;
-  awayScore: number;
-  homeTeam: string;
-  awayTeam: string;
-  homeTeamLogo: string;
-  awayTeamLogo: string;
+  homeTeam: ITeam;
+  awayTeam: ITeam;
+  score: IScore;
 }
 
 export default ({ path }) => {
   let [games, setGames] = useState<Array<IGame>>([]);
   const [season, setSeason] = useState("2023");
+  const [opponent, setOpponent] = useState("697");
 
   useEffect(() => {
-    fetchGamesList(season).then(setGames).catch(console.error);
-  }, [season]);
+    fetchGamesList(season, opponent).then(setGames).catch(console.error);
+  }, [season, opponent]);
 
   const handleSeasonChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const newSeason = event.target.value;
@@ -53,18 +61,18 @@ export default ({ path }) => {
               <td>{new Date(game.date).toLocaleString()}</td>
               <td>
                 <div className="logo">
-                  <img src={game.homeTeamLogo} />
+                  <img src={game.homeTeam.logo} alt={game.homeTeam.name} />
                 </div>
-                <div className="teamName">{game.homeTeam}</div>
+                <div className="teamName">{game.homeTeam.name}</div>
               </td>
               <td>
                 <div className="logo">
-                  <img src={game.awayTeamLogo} />
+                  <img src={game.awayTeam.logo} alt={game.awayTeam.name} />
                 </div>
-                <div className="teamName">{game.awayTeam}</div>
+                <div className="teamName">{game.awayTeam.name}</div>
               </td>
               <td>
-                {game.homeScore}&nbsp;-&nbsp;{game.awayScore}
+                {game.score.home}&nbsp;-&nbsp;{game.score.away}
               </td>
             </tr>
           ))}
