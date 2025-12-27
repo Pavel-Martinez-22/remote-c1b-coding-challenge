@@ -3,6 +3,7 @@ import React, { Fragment, useEffect, useState } from "react";
 import Nav from "../../Components/Nav/Nav";
 import { fetchGamesList } from "../../services/HeadToHeadService";
 import { fetchTeamsList } from "../../services/HeadToHeadService";
+import { fetchTeamsStatistics } from "../../services/HeadToHeadService";
 
 export interface ITeamList {
   teamId: number;
@@ -11,21 +12,44 @@ export interface ITeamList {
   city: string;
 }
 
-export interface ITeam {
+export interface ITeamGame {
   name: string;
   logo: string;
 }
 
-export interface IScore {
+export interface IScoreGame {
   home: number;
   away: number;
 }
 
 export interface IGame {
   date: string;
-  homeTeam: ITeam;
-  awayTeam: ITeam;
-  score: IScore;
+  homeTeam: ITeamGame;
+  awayTeam: ITeamGame;
+  score: IScoreGame;
+}
+
+export interface ITeamStats {
+  name: string;
+  logo: string;
+}
+
+export interface ICountryStats {
+  name: string;
+  flag: string;
+}
+
+export interface INumberStats {
+  totalGames: number;
+  winPercentage: string;
+  lossPercentage: string;
+  totalGoals: number;
+}
+
+export interface ITeamStatistics {
+  team: ITeamStats;
+  country: ICountryStats;
+  statistics: INumberStats;
 }
 
 export default ({ path }) => {
@@ -34,6 +58,7 @@ export default ({ path }) => {
   const [season, setSeason] = useState("2023");
   const [opponent, setOpponent] = useState("");
   const [searchInput, setSearchInput] = useState("");
+  const [teamStats, setTeamStats] = useState<Array<ITeamStatistics>>([]);
 
   useEffect(() => {
     fetchTeamsList(season).then(setTeams).catch(console.error);
@@ -44,6 +69,7 @@ export default ({ path }) => {
       return;
     }
     fetchGamesList(season, opponent).then(setGames).catch(console.error);
+    fetchTeamsStatistics(season, opponent).then(setTeamStats).catch(console.error);
   }, [season, opponent]);
 
   const handleSeasonChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -60,7 +86,7 @@ export default ({ path }) => {
       (vgkTeam && vgkTeam.name.toLowerCase().includes(search)) ||
       vgkTeam.city.toLowerCase().includes(search)
     ) {
-      alert("Please select an opponent team other than Las Vegas Knights.");
+      alert("Please select an opponent team other than Vegas Golden Knights.");
       return;
     }
 
@@ -77,60 +103,83 @@ export default ({ path }) => {
   };
 
   return (
-    <section className="Games">
+    <section className="head-to-head-page">
       <Nav currentPage={path} />
-
-      <label htmlFor="season"> Select a Season:</label>
-      <select id="season" onChange={handleSeasonChange}>
-        <option value="2023">2023</option>
-        <option value="2022">2022</option>
-        <option value="2021">2021</option>
-      </select>
-
-      <form className="searchForm" onSubmit={handleSearchSubmit}>
-        <label htmlFor="search">Search Opponent</label>
-        <input
-          id="search"
-          type="text"
-          role="searchbox"
-          placeholder="Search Opponent"
-          value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
-        />
-      </form>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Home Team</th>
-            <th>Away Team</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          {games?.map((game: IGame, index) => (
-            <tr key={index}>
-              <td>{new Date(game.date).toLocaleString()}</td>
-              <td>
-                <div className="logo">
-                  <img src={game.homeTeam.logo} alt={game.homeTeam.name} />
-                </div>
-                <div className="teamName">{game.homeTeam.name}</div>
-              </td>
-              <td>
-                <div className="logo">
-                  <img src={game.awayTeam.logo} alt={game.awayTeam.name} />
-                </div>
-                <div className="teamName">{game.awayTeam.name}</div>
-              </td>
-              <td>
-                {game.score.home}&nbsp;-&nbsp;{game.score.away}
-              </td>
-            </tr>
+      <div className="head-to-head-content">
+        <div className="card-container">
+          {teamStats?.map((teamStat: ITeamStatistics, index) => (
+            <div key={index} className="card">
+              <div className="card-header">
+                <img src={teamStat.team.logo} alt={teamStat.team.name} />
+                <h2>{teamStat.team.name}</h2>
+              </div>
+              <div className="card-content">
+                <img src={teamStat.country.flag} alt={teamStat.country.name} />
+                <p>Country: {teamStat.country.name}</p>
+                <p>Total Games: {teamStat.statistics.totalGames}</p>
+                <p>Win Percentage: {teamStat.statistics.winPercentage}</p>
+                <p>Loss Percentage: {teamStat.statistics.lossPercentage}</p>
+                <p>Total Goals: {teamStat.statistics.totalGoals}</p>
+              </div>
+            </div>
           ))}
-        </tbody>
-      </table>
+        </div>
+
+        <div className="season-select">
+          <label htmlFor="season"> Select a Season:</label>
+          <select id="season" onChange={handleSeasonChange}>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+          </select>
+        </div>
+
+        <form className="searchForm" onSubmit={handleSearchSubmit}>
+          <label htmlFor="search">Search Opponent: </label>
+          <input
+            id="search"
+            type="text"
+            role="searchbox"
+            placeholder="Search"
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+          />
+        </form>
+        <section className="Games">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Home Team</th>
+                <th>Away Team</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {games?.map((game: IGame, index) => (
+                <tr key={index}>
+                  <td>{new Date(game.date).toLocaleString()}</td>
+                  <td>
+                    <div className="logo">
+                      <img src={game.homeTeam.logo} alt={game.homeTeam.name} />
+                    </div>
+                    <div className="teamName">{game.homeTeam.name}</div>
+                  </td>
+                  <td>
+                    <div className="logo">
+                      <img src={game.awayTeam.logo} alt={game.awayTeam.name} />
+                    </div>
+                    <div className="teamName">{game.awayTeam.name}</div>
+                  </td>
+                  <td>
+                    {game.score.home}&nbsp;-&nbsp;{game.score.away}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </div>
     </section>
   );
 };
