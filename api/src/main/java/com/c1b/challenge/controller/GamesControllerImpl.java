@@ -20,7 +20,7 @@ public class GamesControllerImpl implements GamesController {
     @Autowired
     private GamesService gamesService;
 
-    @GetMapping("/list")
+    @GetMapping
     public ResponseEntity<String> getList() throws Exception {
         JSONArray list = gamesService.getGamesList();
         return new ResponseEntity<>(list.toString(), HttpStatus.OK);
