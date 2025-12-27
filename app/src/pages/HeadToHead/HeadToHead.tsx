@@ -2,6 +2,14 @@ import "./HeadToHead.scss";
 import React, { Fragment, useEffect, useState } from "react";
 import Nav from "../../Components/Nav/Nav";
 import { fetchGamesList } from "../../services/HeadToHeadService";
+import { fetchTeamsList } from "../../services/HeadToHeadService";
+
+export interface ITeamList {
+  teamId: number;
+  name: string;
+  foundedYear: string;
+  city: string;
+}
 
 export interface ITeam {
   name: string;
@@ -21,9 +29,15 @@ export interface IGame {
 }
 
 export default ({ path }) => {
+  const [teams, setTeams] = useState<Array<ITeamList>>([]);
   let [games, setGames] = useState<Array<IGame>>([]);
   const [season, setSeason] = useState("2023");
   const [opponent, setOpponent] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+
+  useEffect(() => {
+    fetchTeamsList(season).then(setTeams).catch(console.error);
+  }, [season]);
 
   useEffect(() => {
     if (!opponent) {
@@ -37,19 +51,36 @@ export default ({ path }) => {
     setSeason(newSeason);
   };
 
-  const handleSearchSubmit = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearchSubmit = (event) => {
     event.preventDefault();
-    console.log("User pressed Enter. Searching for opponent:", opponent);
-    /* const newOpponent = event.target.value;
-    setOpponent(newOpponent); */
+    const search = searchInput.toLowerCase().trim();
+    const vgkTeam = teams.find((team) => team.name === "Vegas Golden Knights");
+
+    if (
+      (vgkTeam && vgkTeam.name.toLowerCase().includes(search)) ||
+      vgkTeam.city.toLowerCase().includes(search)
+    ) {
+      alert("Please select an opponent team other than Las Vegas Knights.");
+      return;
+    }
+
+    const matchedTeam = teams.find(
+      (team) => team.name.toLowerCase().includes(search) || team.city.toLowerCase().includes(search)
+    );
+
+    if (!matchedTeam) {
+      alert(`No matching team found for "${searchInput}"`);
+      return;
+    }
+
+    setOpponent(String(matchedTeam.teamId));
   };
 
   return (
     <section className="Games">
       <Nav currentPage={path} />
-      <h2>Las Vegas Knights Schedule {season}</h2>
-      <label htmlFor="season"> Select a Season:</label>
 
+      <label htmlFor="season"> Select a Season:</label>
       <select id="season" onChange={handleSeasonChange}>
         <option value="2023">2023</option>
         <option value="2022">2022</option>
@@ -58,7 +89,14 @@ export default ({ path }) => {
 
       <form className="searchForm" onSubmit={handleSearchSubmit}>
         <label htmlFor="search">Search Opponent</label>
-        <input id="search" type="text" role="searchbox" placeholder="Search Opponent" />
+        <input
+          id="search"
+          type="text"
+          role="searchbox"
+          placeholder="Search Opponent"
+          value={searchInput}
+          onChange={(event) => setSearchInput(event.target.value)}
+        />
       </form>
 
       <table>
