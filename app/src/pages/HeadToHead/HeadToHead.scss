@@ -1,3 +1,25 @@
+.head-to-head-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.head-to-head-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: rem;
+}
+
+.season-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .Games {
   table {
     table-layout: fixed;
@@ -29,6 +51,56 @@
         &.teamName {
           width: 70%;
         }
+      }
+    }
+  }
+}
+
+.card-container {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem auto;
+
+  .card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    width: 200px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+
+    .card-header {
+      background-color: #f5f5f5;
+      padding: 0.5rem;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+
+      img {
+        max-width: 80%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 0.5rem auto;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+    }
+
+    .card-content {
+      margin-top: 1rem;
+
+      img {
+        width: 50px;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        margin-bottom: 0.5rem 0;
+      }
+
+      p {
+        margin: 0.5rem 0;
       }
     }
   }
